@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDesentope - Soluções 24h</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Variáveis e Reset --- */
+        :root {
+            --primary: #10893E;
+            /* Verde Institucional */
+            --primary-dark: #0a5c29;
+            --secondary: #064220;
+            /* Verde Escuro (Fundo/Footer) */
+            --accent: #5CFF5C;
+            /* Verde Neon (Destaques) */
+            --bg-light: #f4fcf6;
+            /* Fundo muito claro */
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --text-light: #fff;
+            --whatsapp-color: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- Animações --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--secondary);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn-nav {
+            background: var(--primary);
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn-nav:hover {
+            background: var(--accent);
+            color: var(--secondary);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(6, 66, 32, 0.9), rgba(16, 137, 62, 0.7)), url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            padding: 15px 40px;
+            background: var(--accent);
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(92, 255, 92, 0.4);
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* --- Barra de Estatísticas --- */
+        .stats-bar {
+            background: var(--primary);
+            color: white;
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-item p {
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* --- Seção Geral (Padrão) --- */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        /* --- Sobre Nós --- */
+        .about {
+            background: white;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 10px 10px 0px var(--primary);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            color: var(--secondary);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: var(--text-gray);
+        }
+
+        .check-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .check-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .check-list i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* --- Serviços --- */
+        .services {
+            background: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .card-content ul {
+            padding-left: 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- Diferenciais (Why Us) --- */
+        .features {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+        }
+
+        .features .section-title h2 {
+            color: white;
+        }
+
+        .features .section-title p {
+            color: #ccc;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .feature-item i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        /* --- Depoimentos (Feedbacks) --- */
+        .testimonials {
+            background: white;
+            text-align: center;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-gray);
+            margin: 20px 0;
+        }
+
+        .client-info h4 {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .client-info span {
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-top: 5px;
+        }
+
+        /* --- FAQ (Accordion) --- */
+        .faq {
+            background: var(--bg-light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary);
+            transition: 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f0fff4;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 20px;
+            background: #fff;
+            color: var(--text-gray);
+            border-top: 1px solid transparent;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 50px 5% 20px;
+            border-top: 5px solid var(--accent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-col p,
+        .footer-col li {
+            color: #ddd;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            list-style: none;
+        }
+
+        .footer-col i {
+            width: 25px;
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* --- Botão Flutuante --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background: var(--whatsapp-color);
+            color: #FFF;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            /* Simplificado */
+            .about-container {
+                flex-direction: column;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-biohazard"></i> EcoDesentope</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#reviews">Depoimentos</a></li>
+                <li><a href="https://wa.me/5500000000000" class="btn-nav">Orçamento Grátis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content hidden">
+            <h1>Desentupimento Rápido<br> e <span>Sem Quebra-Quebra</span></h1>
+            <p>Atendemos residências e comércios com equipe técnica especializada. Chegamos em 40 minutos.</p>
+            <a href="https://wa.me/5500000000000" class="btn-cta">
+                <i class="fab fa-whatsapp"></i> Chamar Agora
+            </a>
+        </div>
+    </section>
+
+    <div class="stats-bar hidden">
+        <div class="stat-item">
+            <h3>+10</h3>
+            <p>Anos de Mercado</p>
+        </div>
+        <div class="stat-item">
+            <h3>+5.000</h3>
+            <p>Atendimentos Realizados</p>
+        </div>
+        <div class="stat-item">
+            <h3>24h</h3>
+            <p>Plantão de Emergência</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Garantia no Serviço</p>
+        </div>
+    </div>
+
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-img hidden">
+                <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Técnico Desentupidora">
+            </div>
+            <div class="about-text hidden">
+                <h2>Quem Somos</h2>
+                <p>A <strong>EcoDesentope</strong> é referência em soluções de saneamento e desentupimento. Há mais de
+                    uma década, levamos tranquilidade para lares e empresas, utilizando tecnologia de ponta para
+                    resolver problemas complexos sem a necessidade de obras civis.</p>
+                <p>Nossa missão é oferecer um serviço limpo, rápido e transparente.</p>
+                <ul class="check-list">
+                    <li><i class="fas fa-check-circle"></i> Equipe técnica uniformizada e treinada</li>
+                    <li><i class="fas fa-check-circle"></i> Equipamentos de alta pressão modernos</li>
+                    <li><i class="fas fa-check-circle"></i> Atendimento com hora marcada ou emergencial</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-title hidden">
+            <h2>Nossos Serviços</h2>
+            <p>Soluções completas para todos os tipos de entupimento</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card hidden">
+                <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                    alt="Esgoto">
+                <div class="card-content">
+                    <h3>Esgoto e Tubulações</h3>
+                    <ul>
+                        <li>Vasos sanitários</li>
+                        <li>Ralos de banheiro</li>
+                        <li>Pias de cozinha</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card hidden">
+                <img src="https://plus.unsplash.com/premium_photo-1664302152996-2615598692cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                    alt="Hidrojateamento">
+                <div class="card-content">
+                    <h3>Hidrojateamento</h3>
+                    <ul>
+                        <li>Limpeza técnica industrial</li>
+                        <li>Desobstrução severa</li>
+                        <li>Remoção de gordura</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card hidden">
+                <img src="https://images.unsplash.com/photo-1632759828599-4b68427a3c3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                    alt="Limpeza de Fossa">
+                <div class="card-content">
+                    <h3>Limpeza de Fossa</h3>
+                    <ul>
+                        <li>Caminhão à vácuo</li>
+                        <li>Fossas sépticas e negras</li>
+                        <li>Descarte legalizado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-title hidden">
+            <h2>Por Que Nos Escolher?</h2>
+            <p>Diferenciais que garantem sua tranquilidade</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item hidden">
+                <i class="fas fa-bolt"></i>
+                <h3>Agilidade</h3>
+                <p>Chegamos rápido para evitar maiores danos ao seu imóvel.</p>
+            </div>
+            <div class="feature-item hidden">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h3>Preço Justo</h3>
+                <p>Orçamento transparente antes de iniciar o serviço. Sem surpresas.</p>
+            </div>
+            <div class="feature-item hidden">
+                <i class="fas fa-leaf"></i>
+                <h3>Ecológico</h3>
+                <p>Descarte de resíduos apenas em estações de tratamento autorizadas.</p>
+            </div>
+            <div class="feature-item hidden">
+                <i class="fas fa-tools"></i>
+                <h3>Tecnologia</h3>
+                <p>Sondas elétricas e câmeras de vídeo inspeção.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="reviews">
+        <div class="section-title hidden">
+            <h2>O Que Dizem Nossos Clientes</h2>
+            <p>A satisfação de quem já contratou</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card hidden">
+                <i class="fas fa-quote-left"></i>
+                <p class="testimonial-text">"Me salvaram num domingo à noite! A pia da cozinha entupiu total e eles
+                    chegaram em 30 min. Serviço super limpo."</p>
+                <div class="client-info">
+                    <h4>Mariana Souza</h4>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+            <div class="testimonial-card hidden">
+                <i class="fas fa-quote-left"></i>
+                <p class="testimonial-text">"Profissionais muito educados. Explicaram o problema e o preço foi o melhor
+                    que cotei na região. Recomendo."</p>
+                <div class="client-info">
+                    <h4>Carlos Eduardo</h4>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+            <div class="testimonial-card hidden">
+                <i class="fas fa-quote-left"></i>
+                <p class="testimonial-text">"Contratamos para a limpeza da fossa do condomínio. Caminhão novo e equipe
+                    bem equipada. Nota 10."</p>
+                <div class="client-info">
+                    <h4>Síndico Roberto</h4>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="section-title hidden">
+            <h2>Perguntas Frequentes</h2>
+            <p>Tire suas dúvidas antes de contratar</p>
+        </div>
+        <div class="faq-container hidden">
+            <div class="faq-item">
+                <div class="faq-question">Vocês cobram a visita? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Não cobramos taxa de visita para orçamentos na região metropolitana. O técnico
+                    vai até o local, avalia a situação e passa o valor exato.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Aceitam quais formas de pagamento? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Aceitamos dinheiro, PIX e cartões de crédito e débito. Parcelamos serviços
+                    maiores.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">O serviço tem garantia? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Sim! Todos os nossos serviços possuem garantia técnica de 90 dias, conforme o
+                    código de defesa do consumidor.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Atendem de madrugada? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Sim, temos equipes de plantão 24 horas para emergências de entupimento grave.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>EcoDesentope</h3>
+                <p>Soluções em desentupimento com responsabilidade ambiental e preço justo.</p>
+                <br>
+                <div style="font-size: 1.5rem;">
+                    <i class="fab fa-instagram" style="color: white; margin-right: 10px;"></i>
+                    <i class="fab fa-facebook" style="color: white;"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Contato</h3>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fab fa-whatsapp"></i> (11) 98888-8888</p>
+                <p><i class="fas fa-envelope"></i> contato@ecodesentope.com</p>
+            </div>
+            <div class="footer-col">
+                <h3>Área de Atendimento</h3>
+                <li>São Paulo - Capital</li>
+                <li>Grande ABC</li>
+                <li>Guarulhos</li>
+                <li>Osasco</li>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 EcoDesentope. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Animação de Scroll (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        document.querySelectorAll('.hidden').forEach((el) => observer.observe(el));
+
+        // Lógica do FAQ (Accordion)
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                // Fecha outros itens se quiser que apenas um fique aberto por vez:
+                // faqItems.forEach(i => { if(i !== item) i.classList.remove('active'); });
+
+                // Alterna o atual
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
